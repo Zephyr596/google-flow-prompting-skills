@@ -1,6 +1,6 @@
 # 可复用资产与 Characters 角色建档规范
 
-当项目需要跨多镜头复用产品、道具、场景、画风或常驻角色时，遵循本参考规范（所有可复制 Prompt 块一律输出英文）。
+用于静态图与视频之间复用产品、场景、画风或角色。
 
 ## 1. 非角色可复用资产与集合归档
 
@@ -11,15 +11,15 @@
 - **Location sheet（场景定妆表）：** 1 张全景确立镜头 + 2-3 张反打角度。
 - **Style board（画风色板）：** 色相、材质纹理与光影氛围统一的参考帧集合。
 
-调度复用道具时，必须显式锁定其标志性物理特征（`Keep the terracotta stopper, label, and lettering of @bottle exactly as shown.`）。
+复用产品时只保护需要延续的特征。例如更换瓶塞：`Replace the stopper of @bottle with brushed steel. Preserve the bottle silhouette and label lettering.`
 
 ## 2. Characters 工作室常驻角色三步建档
 
-一次性配角用网格单图即可；跨多镜头出现的常驻主角必须进入左侧栏 `Characters`（或 `+ -> Characters -> Create character`）建档：
+临时角色或没有 Characters 入口时可复用一张已命名的参考图。常驻角色可考虑在 `Characters` → `Create character` 中按以下流程建档：
 
 ### 第 1 步：Portrait 正面肖像（1:1）
 
-先锁死五官与材质细节。必须写明头肩构图、正对镜头、纯白底与 `No text.`：
+干净的肖像参考可采用均匀布光、头肩构图、纯色背景。不带标注的设定图可使用 `No text.`。
 
 ```text
 Head-and-shoulders studio portrait of [Name], [age and distinctive visual traits, hair, eyewear, surface texture]. Facing the camera, [neutral or signature expression]. Plain solid white background. No text.
@@ -27,7 +27,7 @@ Head-and-shoulders studio portrait of [Name], [age and distinctive visual traits
 
 ### 第 2 步：Body 三视图（16:9）+ `Format` 按钮
 
-切换至 `Body` 槽（Flow 自动挂载 Portrait 锁脸）。仅需写出核心服装与随身道具，并提示用户点击输入框内的 **`Format`** 按钮，由系统自动扩写为纯白底三视图：
+在 `Body` 核对肖像是否已挂载，补充服装和道具。界面有 `Format` 时可使用，否则直接写明三视图要求：
 
 ```text
 Full-body triptych, three distinct views: front facing, 3/4 side view, and back view. High resolution, flat studio lighting, consistent anatomical proportions across all views, solid white background. Wearing [exact outfit, footwear, and distinctive carried prop].
@@ -36,13 +36,13 @@ Full-body triptych, three distinct views: front facing, 3/4 side view, and back 
 ### 第 3 步：Voice、Character info 与后期微调
 
 - **Select a voice（可选）：** 为角色绑定固定声线。
-- **Character info（可选）：** 写入标志性小动作或性格习惯（如 `Scratches his ear when nervous`）。Flow Agent 会记住这些行为特征，在后续编排场景时自然织入。
+- **Character info（可选）：** 记录习惯动作，如 `Scratches his ear when nervous`。本镜必须出现的行为仍写进提示词。
 - **随时迭代修改：** 后续需微调妆造时，随时重新打开 Characters 中对应角色，点击 Portrait 或 Body 图局部 Prompt 修改即可。
 - **本人替身：** 用户可在账号资料中设置个人形象 Avatar，后续在 Prompt 中用 `@me` 直接调用。
 
-### 角色建档红线表
+### 角色设定图建议
 
-| 必须做到（Do） | 严禁出现（Don't） |
+| 推荐做法 | 常见问题 |
 | :--- | :--- |
 | 纯色白底背景 | 设定图上带文字标注 |
 | 均匀平光布光 | 人物背后有杂乱场景 |
@@ -53,17 +53,17 @@ Full-body triptych, three distinct views: front facing, 3/4 side view, and back 
 
 ## 3. 单角色与多角色同框调度
 
-- **单角色入镜：** 调用 `@Character`，写明新环境与匹配的光影，句尾强制锁定（`Do not change anything about @Character.`）。
+- **单角色：** 说明资产、场景与改动，例如 `Dress @林舟 in a silver jacket. Preserve the face, pose and background.`
 - **双角色同框（或角色 + 道具）：**
   1. 每个主体各自拥有独立 `@` 参考。
   2. 外貌、配色与剪影需有明显区隔。
-  3. **强制左右站位锚定**（`@CharA on the left ... @CharB on the right ...`），句尾附 `Keep both characters unchanged.`
+  3. 标明相对位置，分别说明需要延续的特征。
 
 ```text
-Medium shot inside [setting and lighting]. @CharA on the left, [action/pose]. @CharB on the right, [action/pose]. [Lens/style]. Keep both characters unchanged.
+Medium shot inside [setting and lighting]. @CharA on the left, [action/pose]. @CharB on the right, [action/pose]. Preserve @CharA's freckles and @CharB's round glasses.
 ```
 
 ## 4. 防串脸兜底与漂移排障
 
 - **双角色特征混合（blending）的硬解法：** 停止硬抽双人图。先只生成包含角色 A 的完整场景图，再点进 **Image Editor** 用空间定位将角色 B 局部加进画面。
-- **跨帧漂移排障：** 优先检查源参考图是否遮挡了正脸或关键标签。替换为清晰、正面、纯底的高分原图，在画面中保持主体足够突出，并补全 `Keep everything else unchanged.`
+- **角色或产品发生漂移：** 检查参考图是否遮挡面部或标签。换用清晰正面图，重申出现漂移的具体特征，用户要求修改的特征除外。

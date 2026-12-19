@@ -1,35 +1,35 @@
 # Stills, Uploads, Typography, and Image Editor
 
-Use this reference when generating new still frames, integrating user-uploaded images, rendering in-frame text, or performing surgical edits in Google Flow.
+Use for stills, in-frame text, uploads, targeted image edits or image exports.
 
 ## 1. Exploring vs. Directing and the 5-Part Structure
 
-- **Exploring (Open brainstorm):** 3-5 words only (for example, `A musician on a train.`). Leaves framing, style, and light open.
-- **Directing (Precision control):** Build in exact order:
+- **Exploring:** Use a minimal phrase such as `A musician on a train.` to leave framing, style and light open.
+- **Directing:** Use these elements as needed, leading with the key decision:
   1. **Composition:** Framing and angle (`Wide low-angle shot`, `Overhead view`, `Medium close-up`).
   2. **Subject:** Who or what is on camera with distinct visual traits (materials, colors, age).
   3. **Action:** What is happening or exact static pose.
   4. **Setting:** Where and when the moment occurs.
   5. **Style & light:** Medium/film stock, color palette, lens feel, and light source/direction (`CineStill 800T 35mm film grain`, `warm halation`, `shallow depth of field`).
 
-## 2. Stills-First Batch Iteration Workflow
+## 2. Choose the batch size
 
-Stills render in seconds and consume far fewer credits than video. Lock framing, light, and lettering here first:
+[Image generation and upscaling](https://support.google.com/flow/answer/16729550?hl=en) currently cost 0 credits but use daily quotas by plan, model or shared pool, and operation. Check remaining allowance and available settings instead of assuming a fixed default.
 
-1. **Start with `x4`:** Override the default `x2`. In the settings pill, select `Nano Banana 3`, target aspect ratio (`16:9`, `9:16`, `3:4`, or `1:1`), and `x4` to inspect range immediately.
+1. **Match the request:** For one final image, suggest `x1`. Only when the look is undecided and the user wants to compare compositions, suggest a stills-first batch such as `x4` if available and within quota. Otherwise use fewer variants. Skip this step for an existing start frame or direct video request.
 2. **Shortlist by vision:** Mark the frame closest to the director's intent with Favorite, not merely the flashiest render.
-3. **80% rule (Single-variable diff):** Never restart from scratch when a frame is 80% right. Instruct the user to click `Reuse prompt` and supply a diff changing **one variable only** (such as weather, lighting angle, or palette) so cause and effect stay isolated.
-4. **Wide multi-dimension exploration:** When comparing multiple aspect ratios, locations, or palettes at once, switch to Flow Agent (see `references/agent-and-tools.md`).
+3. **Near-final image:** Reuse the prompt for a single-variable adjustment such as light direction. For a localized change use Image Editor. Preserve the user's requested scope.
+4. **Broader comparisons:** For multiple locations, palettes or aspect ratios, consider [Flow Agent](agent-and-tools.md).
 
-## 3. Typography and In-Frame Text (5 Rules)
+## 3. Typography and in-frame text
 
 For posters, labels, signage, or UI plates:
 
-1. **Quote exact text:** Enclose every rendered word in double quotes (`"NIGHT BUS"`).
-2. **Keep text short:** Use short titles, codes, or labels rather than full sentences.
+1. **Quote exact text:** Preserve the original script, spelling and punctuation. Example: `Center the exact title "夜班车" in the upper third. Preserve the layout of @海报底图.`
+2. **Prefer short labels when drafting new copy.** Do not shorten supplied text without permission.
 3. **Specify type style:** Name exact typography (`bold condensed sans`, `hand-lettered script`, `elegant serif`, `utilitarian stencil`).
 4. **Anchor placement:** State location (`centered on the sleeve`, `top third`, `on the brass label`, `lower third`).
-5. **Proofread before video:** Fix spelling errors in the still first; text errors are much harder to fix once animated.
+5. **Check spelling:** When animating a still with lettering, proofread it before animation.
 
 *Tip:* Recommend `1:1` in the settings pill for album sleeves, posters, and packshots.
 
@@ -37,9 +37,9 @@ For posters, labels, signage, or UI plates:
 
 Assets uploaded via `+` or dragged onto the project grid appear under `Uploads`.
 
-- **Semantic naming first:** Always recommend renaming cryptic files (`IMG_2041.png`) via `Rename` to short semantic handles (`juno_front`, `cinestill_ref`) for clean `@` mentions.
+- **Naming:** For new uploads, suggest descriptive names if useful. In a prompt use the actual selected `@` handle, never a guessed translation or a proposed rename.
 - **Four reference roles:** A single image can serve as **Subject** (keep object/person), **Style** (look/medium/texture), **Composition** (layout/framing), or **Light & color** (mood/grade), and can switch roles across different prompts.
-- **Explicit binding rule:** Never output bare tags like `@img1 @img2 a man in a diner`. State each `@asset`'s exact job AND lock what must stay unchanged:
+- **Binding:** Give each asset a role. Preserve only attributes that should survive the change. When relighting, for example, protect geometry and lettering, not the old lighting.
 
 ```text
 @Mateo sits in a corner vinyl booth looking out the rain-speckled window. Match the emerald-and-amber halation of @cinestill. Keep Mateo's face and corduroy jacket unchanged.
@@ -61,7 +61,7 @@ Use Image Editor (works on both generated and uploaded images) to fix or swap a 
 
 1. Open the image tile on the project grid; optionally use `Crop` on the left toolbar (or keep `Original` in settings pill).
 2. Use `+` in the editor prompt bar ONLY to attach an auxiliary reference (such as a color swatch or material sample).
-3. Write a surgical prompt with 3 elements: **spatial target** + **one specific change** + **explicit preservation clause**:
+3. Identify the spatial target, describe the requested change and name the properties to preserve:
 
 ```text
 Change only the yellow rotary telephone on the desk into transparent frosted cobalt-blue glass so the brass bells and wires show inside. Keep the lighting, blueprints, espresso cup, and wood grain unchanged.
@@ -72,5 +72,4 @@ Change only the yellow rotary telephone on the desk into transparent frosted cob
 
 ## 6. Download and Upscaling Boundary
 
-- Export via `Download` in `1K Original Size`, `2K Upscaled`, or `4K Upscaled`.
-- **Hard limitation:** Upscaling is available **only for images generated inside Google Flow**, not for user-uploaded files.
+Upscale Flow-generated images, not raw uploads. Check `Download` for eligible sizes and remaining quota. The current image limits allow up to 2K upscaling without a subscription or on Plus/Pro. 4K requires Ultra; 8K additionally requires web and a native 2K Nano Banana 3 source. A 1K image upscaled to 2K is not a native 2K source.

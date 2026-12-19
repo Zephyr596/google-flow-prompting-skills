@@ -1,59 +1,54 @@
 # Flow Agent Collaboration and Custom Tools
 
-Use this reference when orchestrating multi-shot workflows, running high-volume exploration batches, configuring standing project rules, or turning repeatable setups into Custom Tools.
+Use for Flow Agent plans, batches, standing rules and reusable Custom Tools.
 
 ## 1. Flow Agent vs. Custom Tool Decision Boundary
 
 | Capability | Flow Agent (Conversational Partner) | Custom Tool (Reusable Mini-App) |
 | :--- | :--- | :--- |
 | Interaction | Chat in Agent prompt box / side panel | Click buttons, dropdowns, presets, sliders |
-| Best for | One-off planning, wide brainstorming, multi-step shot lists, Library organization | Workflows repeated **3+ times**, or custom controls Flow lacks natively (e.g., grain slider, angle grid, frame-rate step) |
-| Plan access | Free + Paid (up to 24 images/turn on Plus/Pro/Ultra) | Templates & Community: All users. `Create tool` & `Remix`: Plus, Pro, Ultra on desktop |
+| Best for | One-off planning, exploration, shot lists and organization | Repeated workflows or custom controls |
+| Access | Check the active account's query and media limits | Check [Tools availability](https://support.google.com/flow/answer/17104535?hl=en); building currently requires a paid plan on web or PC |
 
 ## 2. The 4-Part Flow Agent Brief
 
-When drafting instructions for the user to send to Flow Agent, include all four pillars so the agent stays predictable and does not burn video credits prematurely:
+Separate planning from generation. For a plan only, ask for a written shot list and no media generation. For a generation brief, specify:
 
-1. **Goal:** What is being made and for what purpose/audience.
-2. **Constraints:** Aspect ratio, exact count, style, and exclusions. **Critical wording for shot lists:** Explicitly write `separate still images (one image per shot, not a grid)` so Flow outputs individual tiles instead of a collage.
-3. **References:** Exact `@` assets to attach and follow.
-4. **Checkpoints:** Explicit stop gate before expensive steps (`Stop and show me the still images before generating any video.`).
+1. **Goal:** Deliverable, audience and purpose.
+2. **Constraints:** Exact count, format, look and exclusions. For individual storyboard tiles say `separate still images (one image per shot, not a grid)`. For a requested contact sheet, specify its layout instead.
+3. **References:** Use real handles and state each role. Omit missing or irrelevant inputs.
+4. **Checkpoint:** Stop at the requested stage. For stills-only work, explicitly rule out video. Do not add a stills requirement to a direct video brief.
 
 ### Example Multi-Shot Agent Brief Template
 
 ```text
-I am making a [duration] [aspect ratio] [project type] for [concept]. Using @moodboard and @character, generate [N] separate [aspect ratio] still images (one image per shot, not a grid) for these key beats: 1) [beat 1], 2) [beat 2], 3) [beat 3]. Group them into a "[Collection Name]" collection. Stop and show me the [N] still images before generating any video.
+Generate exactly [N] separate [aspect ratio] still images (one image per shot, not a grid) for [concept]. Shots: [one description per shot]. Show me the [N] stills and stop. Do not generate video. Wait for my approval before any further generation.
 ```
 
-### Wide Exploration Batch Pattern
+### Wide exploration batches
 
-For early concept divergence (Plus/Pro/Ultra supports up to 24 per turn):
+Flow Academy illustrates up to 24 images per turn on some paid plans. This is not a guaranteed limit. Check current batch options and daily image quota. If the requested count exceeds either, propose smaller batches or a reduced scope; do not silently change the total.
 
 ```text
-Generate [N] different image variations of [subject and concept], varying [era / lighting / camera angle / palette] with @moodboard as the lighting anchor, then group them into a "[Collection Name]" collection so I can compare.
+Generate [N] image variations of [subject], varying [one or more requested dimensions]. Use [actual reference] for [role]. Show the results together for comparison.
 ```
 
 ## 3. Agent Control Guardrails and Standing Settings
 
-Remind users to enforce these controls during multi-step sessions:
-
-- **Four monitoring habits:** (1) Review the Agent's plan before clicking `Approve` (or `Reject` to revise); (2) Verify it attached the exact `@` asset; (3) Confirm jobs actually appear on the grid or in Library; (4) Click `New session` immediately if a long chat drifts or repeats a mistake.
-- **Agent Settings (sliders icon):** Keep **`Confirm before generating` set to `Always`** so the agent cannot spend credits without approval. Configure default Image (`Nano Banana 3`, ratio, `x1-x4`) and Video (`Omni 1.2 Flash`, ratio, count) presets.
-- **Agent Instructions (up to 3 active standing cards):** Draft concise, non-overlapping project rules across three cards:
-  - **Card 1 (Format):** Default aspect ratio and output framing rules.
-  - **Card 2 (Style):** Standing film stock, lighting tone, palette, and `never add text unless I ask`.
-  - **Card 3 (Workflow):** `Show me still frames and wait for my approval before generating any video.`
+- Review the Agent plan, referenced assets, count and cost before approving. Check existing jobs before repeating a request.
+- In [Agent settings](https://support.google.com/flow/answer/17093911?hl=en), recommend `Confirm before generating = Always` for approval-sensitive workflows. Check image quotas and video credit estimates separately.
+- Organize standing instructions by format, style and workflow as useful, within the available slots. Examples: `Use 16:9 unless specified otherwise.` / `Never add text unless I ask.` / `Wait for my approval before generating any video.` Reserve stills-first rules for projects that require them.
 
 ## 4. Custom Tools: Starter Templates, Remix, and From-Scratch Specs
 
-Always check built-in `Tools` (desktop left sidebar) before building from scratch:
+Check available templates before building a similar tool. Examples may change:
 
 - **Templates:** `Shot Explorer` (spin any project image across new camera angles), `Mockup` (composite labels/logos onto real surfaces), `Simple Sketch` (rough browser sketch -> finished frame).
 - **Community:** `Grid Architect` (multi-angle scene grids), `LuzRelighting` (studio relighting).
 
 ### Path A: Remix an Existing Template (Fastest)
 
-Open a template -> click `Remix` -> switch to `Edit` via the `Tool | Edit` toggle. Note there is **no `+` button** in Tool Builder. Write one concise delta sentence describing only what to add or change:
+Use the available Remix or Edit controls, then describe the desired change in one sentence:
 
 ```text
 Add a Camera Lens preset bar with 24mm Wide, 50mm Anamorphic, and 85mm Telephoto chips above Perspective.
@@ -61,7 +56,7 @@ Add a Camera Lens preset bar with 24mm Wide, 50mm Anamorphic, and 85mm Telephoto
 
 ### Path B: Create Tool From Scratch (5-Part Spec)
 
-When writing a `Create tool` prompt from scratch, use this exact 5-part blueprint:
+A useful starting spec for `Create tool`:
 
 ```text
 Purpose: [One sentence stating what the tool generates or transforms.]
@@ -73,6 +68,6 @@ Rules: [Invariant details that must always be preserved or avoided.]
 
 ### Tool Iteration and Sharing Discipline
 
-1. Test with real project media in `Tool` view using the `Tool | Edit` toggle.
-2. Switch to `Edit` view and request **one small adjustment per turn** (never rewrite the whole spec at once).
-3. Rename clearly (`Input -> Output`), document inputs/outputs in `Edit description`, and optionally enable `Share` (with `Allow remixing`) or apply to Community.
+1. Suggest a small test with suitable project media after checking any usage warning.
+2. Refine one control at a time when diagnosing an issue.
+3. Name the tool and document its inputs and outputs. Treat public sharing and remix permissions as separate decisions.

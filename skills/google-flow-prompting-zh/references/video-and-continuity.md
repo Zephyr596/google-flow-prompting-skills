@@ -1,27 +1,34 @@
 # 视频生成、原生音画与跨镜头衔接规范
 
-当任务涉及动态镜头生成、原生对白与音效、视频局部编辑，或多镜头连续叙事时，遵循本参考规范（最终交付给 Google Flow 的 Prompt 块一律使用英文）。
+## 1. 先按输入选模式，再检查可行性
 
-## 1. 视频起手模式路由矩阵
+| 输入与目的 | 模式 | 提示词重点 |
+| --- | --- | --- |
+| 只有文本 | Text → video | 直接写场景、动作、运镜与声音，无需先生成静帧。 |
+| 已有首帧，可选尾帧 | Frames → video | 放入 Start / End，描述运动或首尾画面之间的过渡。 |
+| 分别提供角色、产品或风格参考 | Ingredients → video | 明确每项素材的职责，描述环境、光影、动作、运镜与声音。 |
+| 已有视频 | 视频编辑、动作参考或 Extend | 分清改原片、借用动作和延长原片，不把视频输入等同于图片素材。 |
 
-| 起手模式 | 触发方式 | 最适用场景 | 核心约束 |
-| :--- | :--- | :--- | :--- |
-| **Frames -> video** | 悬停成品静态图点 `Animate`（自动入 Start 槽）或 `Video -> Frames` | 构图、服装与光影已在静态图阶段锁死 | **只写运动**（1 个运镜 + 1 个动作）。Pro/Ultra 跑 Omni 1.2 Flash（720p），免费版跑 Veo 3.1 - Lite（720p）；界面隐藏 `+` 与 Agent。 |
-| **References -> video（Ingredients）** | 默认 Video 框直接 `+` 或 `@` 挂入多个资产 | 未提前合成首帧，需要直接将 `@角色` 与 `@道具` 组合进动态镜头 | 自动运行 Omni 1.2 Flash。需完整写明场景、光影、动作、运镜与声音。 |
-| **Text -> video** | 默认 Video 框纯文字输入 | 开放动态探索，或从零生成纯对白镜头 | 遵循五段式结构 + 电影镜头语言 + 音画区块。 |
+**下表是能力参考，不是自动分配规则。** 涉及边界时核对[官方能力表](https://support.google.com/flow/answer/16352836?hl=en)与当前模式、模型、时长、平台及套餐。不根据模式或套餐猜测当前模型。
 
-*快捷方式：* 不想手动切模式时，可直接向 Flow Agent 描述意图，由其自动路由对应视频模式。
+| 模型 | Text / Frames | Ingredients | 视频编辑 | Extend |
+| --- | --- | --- | --- | --- |
+| Omni Flash 1.2 | 无订阅 3–10s；Plus/Pro/Ultra 3–15s。Frames 仅限网页端。 | 时长同左 | 时长同左 | 仅网页端 Plus/Pro/Ultra；续写 3–10s，最多 3 张图片参考 |
+| Veo 3.1 Lite | 4s、6s 或 8s；支持首帧或首尾帧 | 仅 8s | 不支持 | 不支持 |
 
-## 2. 运镜、动作节拍与时长编排
+例如，无订阅用户在网页端可选 Omni 做 5 秒首帧视频。用户要求 Veo Ingredients 生成 6 秒时，说明可保留 Veo 改为 8 秒，或在可用时保留 6 秒改用 Omni。不擅自取整、切换模型或丢弃参考素材。
 
-- **Frames 模式“只写运动”铁律：** Start 帧已锁定服装与场景，切勿重复描写静态背景（除非某细节对动作不可或缺）。示例：`Slow orbit around the dancer as desert wind billows the pleated vermilion coat outward. One continuous move.` 若节奏不对，点 `Reuse prompt` 仅修改运动词。
-- **电影镜头语言：** 显式组合 **景别**（`Wide`、`Medium`、`Close-up`）与 **运镜**（`Static`、`Pan`、`Tilt`、`Push-in`、`Pull-out`、`Tracking`、`Crane`、`Handheld`、`Aerial`、`Low angle`、`Rack focus`）。
-- **单镜单节拍（One beat per clip）：** 严禁在单条短片中塞入 3-4 个连续动作（易致画面跳变、畸变与手部穿模）。每条片段只留足空间完成一个清晰动作，手部交互尽量简洁，下一步切新镜头或用 Extend 续写。
-- **长片段时间戳控节奏：** Omni 1.2 Flash 支持 `3s-10s`（免费版）及最高 `15s`（Plus/Pro/Ultra）。可用清晰秒数锚点编排节奏：`At the 2-second mark, a tiny garden snail glides into frame; at the 5-second mark, she notices it and smiles.`
+**低成本试动作：** 各套餐及无订阅用户均可考虑用 Omni 360p 生成或编辑草稿。同等条件下，官方标示的消耗为 720p 的三分之一，执行前核对界面报价。动作满意后，按可用选项，Plus/Pro/Ultra 可超分至 1080p，Ultra 可至 4K。没有超分权限时，按需另行核价并以更高分辨率重生成，动作可能不同。
+
+## 2. 运镜与节奏
+
+- **Frames：** 优先一个运镜配一个动作。仅在解释运动、保持连续性或用户指定修改时提及相关静态细节。示例：`Slow orbit around the dancer as desert wind billows the pleated vermilion coat outward. One continuous move.` 节奏不理想时，复用原提示词，优先调整运动词。
+- **镜头：** 将景别（全景、中景、近景）与运镜（固定、摇摄、俯仰、推近、跟拍）搭配，按需补充角度或焦点变化。
+- **节拍：** 短片优先一个清晰动作，简化手与物品的交互。长片可在所选时长内标注时间，例如 `At 2 seconds, a snail glides into frame. At 5 seconds, she notices it and smiles.`
 
 ## 3. 原生音画与对白标准格式
 
-Omni 1.2 Flash 与 Veo 3.1 - Lite 均原生支持环境音、音效与人声对白。多人对白需保持简短，并在每句引号台词旁紧绑说话人的视觉特征与站位，防止串音：
+新写对白尽量简短，用户指定的台词原样保留，在每句旁标明说话人、站位和语气。区分台词和声线参考：[引用指定声线](https://support.google.com/flow/answer/16353334?hl=en)使用 Omni Ingredients，不用于 Text 或 Frames。
 
 ```text
 [Shot size, setting, lighting, and camera move.]
@@ -33,28 +40,22 @@ Sound: [concrete sound effects, ambient layer, optional music]. Language: [Engli
 
 ## 4. 视频局部改片与导出规格
 
-- **单点视频编辑：** 可通过 `+` 上传外部视频（免费版 <=10s / 付费版 <=15s，超长自动唤起裁剪器），或在桌面端点击任意已生成视频，在 `Describe how to edit this video` 栏输入单一目标改动：
+- **局部改片：** 在支持编辑的模式下选取或上传视频，核对允许的时长，获得用户同意再裁剪。指明修改目标和需要保留的属性：
 
 ```text
-In this clip, change the satin jacket to metallic silver. Keep everything else the same.
+In this clip, change the satin jacket to metallic silver. Preserve the cut of the jacket, the walking pace and the background.
 ```
 
-- **挂载参考修片：** 使用 Omni 1.2 Flash 时，可在视频编辑栏点击 `+` 引入参考图或 `@角色` 资产（或在 Agent 模式 / `Video -> Ingredients` 中拖入视频并说明修改）。
-- **导出与超分：** 通过网格或 Scenebuilder 内的 `Download` 导出，支持 `720p Original`、`1080p Upscaled`、`4K Upscaled` 或 `270p Animated GIF`。
+- **参考改片：** 用当前可用的选择器挂载图片或角色，说明借用哪些特征、保留哪些属性。
+- **下载：** 按当前导出选项区分原生输出与超分，推荐分辨率前核对套餐与消耗。
 
-## 5. 跨镜头衔接三大引擎
+## 5. 续拍与转场
 
-| 衔接模式 | 输入要素 | 连续性机制 | 最佳适用场景 |
-| :--- | :--- | :--- | :--- |
-| **01. Extend（Scenebuilder）** | 现有 `3s-30s` 片段 + 续写时长 `3s-10s`（默认 `4s`，Omni 1.2 Flash） | 读取原片尾段，无缝延续运镜速度、主体动势与光影 | 拉长单个情绪或动作节拍 |
-| **02. Start + End 首尾帧** | `Video -> Frames` 的 `Start` 和 `End` 槽各放一张静态图（`⇄` 可互换） | **无历史动势数据**（即使 Start 帧截自上一段视频），仅严格做首尾两帧之间的插值过渡 | 刻意设计的转场，或必须精准落位到特定终点的镜头 |
-| **03. Video -> Ingredients（`@Refs`）** | `@角色` / `@道具`（+ 可选 `+ -> Videos` 动作参考视频） | 不依赖共享帧，跨全新机位/场景锁定身份与动作轨迹 | 正反打切机位、多视角覆盖、精准复刻真实运动 |
-
-### 各模式关键语法与避坑
-
-- **Extend 规则：** 桌面端在 Scenebuilder 打开片段 -> 点击时间轴末端 `+` -> 选择 `Extend`。Prompt **只写基于当前画面的合理物理延续**，严禁凭空冒出新物体。生成后务必跨接缝回放；若跳帧或漂移，撤回、简化动作并在续写时通过 `+` 重新挂载 `@角色` 参考。
-- **Start + End 规则：** 清晰描述从首帧构图到尾帧构图的镜头运动路径（如 `Smooth camera push-in from the exterior window into an interior close-up of the face.`）。
-- **视频动作迁移（`+ -> Videos`）核心语法红线：** 挂入短动作参考片（免费 <=10s / 付费 <=15s，输出时长锁定为 `Length based on ingredient`）。**视频资产不能用 `@` 提及**，在英文 Prompt 中必须一律用 **`"this video"`** 指代：
+- **[Extend](https://support.google.com/flow/answer/16935718?hl=en)：** 有权限时选中视频并选择 Extend，描述现有动作如何延续。跨接缝回放检查速度、身份与光线，跳变时简化动作或按可用选项增加图片参考。
+- **没有 Extend 权限或入口：** 暂停在最后一个可用画面，点 `Save frame`，将尾帧放进下一段 Frames 的 Start 槽。静态图不能继承运镜惯性。重新写明运动方向、速度与主体动作，再检查接缝。示例：`Continue tracking right at walking speed as the cyclist pedals past the gate.`
+- **Start + End：** 需要明确的落点构图时放入首尾两帧，描述连接两个画面的相机路径与动作，不只描述终点。
+- **更换机位或场景：** 用 Ingredients 延续主体身份，不必共享首帧。
+- **动作迁移：** 通过当前视频选择器挂载或拖入片段，核对时长和输出是否跟随原片。Flow Academy 示例中的 `this video` 适合指代一条已挂载视频，不是强制语法。界面支持时可选实际 `@` 标识；多条视频用真实名称或职责区分。
 
 ```text
 Replace the walker in this video with @Otis and transform the setting into rain-slicked dusk cobblestones past warm amber-lit bookshop windows, keeping the exact brisk walking pace and low-angle tracking camera. Subtle footsteps and rain ambience.
@@ -62,7 +63,7 @@ Replace the walker in this video with @Otis and transform the setting into rain-
 
 ## 6. 保持多镜头像同一部作品的 4 个习惯
 
-1. **锁死时间与布光：** 同一场戏的连续镜头保持完全一致的时间、天气与主光源方向。
-2. **原样复用英文锚点短语：** 跨镜头描写同一服装、道具与环境时，直接复制粘贴相同英文词组，不要换近义词。
-3. **全程携带 `@` 资产：** 切镜后持续挂载相同的 `@角色`、`@道具` 与画风色板。
-4. **用 `Save frame` 沉淀新素材：** 在视频预览中暂停于理想瞬间，点右下角 `Save frame` 存回网格，直接用作下一镜 Start 帧或新的光影/场景参考。
+1. 同一场景尽量延续时间、天气与主光方向，除非镜头设计要求变化。
+2. 未改变的服装、道具与环境使用相同描述词。
+3. 所选模式支持时，继续挂载相关角色与风格参考。
+4. 保存有用的画面作为下一镜首帧或视觉参考。
